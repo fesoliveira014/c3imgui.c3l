@@ -1,8 +1,7 @@
 module imgui;
 
 
-// surface + every remaining public ImGui_*/Im*_* fn (~200 binds).
-// Generated; do not hand-edit. Re-run scripts/regen.sh after changing this manifest.
+// Generated from Dear ImGui 1.93.1 (docking) by c3imgui-build.
 
 // opaque handles
 typedef Context = inline void*;
@@ -24,11 +23,8 @@ typedef TextFilter = inline void*;
 typedef PlatformIO = inline void*;
 typedef DrawListSharedData = inline void*;
 typedef FontGlyphRangesBuilder = inline void*;
-typedef TextFilter_ImGuiTextRange = inline void*;
-typedef Str = inline void*;
 typedef DrawListSplitter = inline void*;
 typedef Vector_ImDrawChannel = inline void*;
-typedef Vector_ImGuiTextRange = inline void*;
 typedef Vector_ImWchar = inline void*;
 typedef ContextHook = inline void*;
 typedef FontGlyph = inline void*;
@@ -102,7 +98,7 @@ struct InputTextCallbackData {
     void* user_data;
     Id id;
     Key event_key;
-    uint event_char;
+    ushort event_char;
     bool event_activated;
     bool buf_dirty;
     char* buf;
@@ -330,7 +326,7 @@ bitstruct TreeNodeFlags : int {
     bool span_label_width : 13;
     bool span_all_columns : 14;
     bool label_span_all_columns : 15;
-    bool nav_left_jumps_back_here : 17;
+    bool nav_left_jumps_to_parent : 17;
     bool draw_lines_none : 18;
     bool draw_lines_full : 19;
     bool draw_lines_to_nodes : 20;
@@ -374,15 +370,16 @@ bitstruct ColorEditFlags : int {
     bool float_ : 24;
     bool picker_hue_bar : 25;
     bool picker_hue_wheel : 26;
-    bool input_rgb : 27;
-    bool input_hsv : 28;
+    bool picker_no_rotate : 27;
+    bool input_rgb : 28;
+    bool input_hsv : 29;
 }
-const ColorEditFlags COLOR_EDIT_FLAGS_DEFAULT_OPTIONS_ = (ColorEditFlags)177209344;
+const ColorEditFlags COLOR_EDIT_FLAGS_DEFAULT_OPTIONS_ = (ColorEditFlags)311427072;
 const ColorEditFlags COLOR_EDIT_FLAGS_ALPHA_MASK_ = (ColorEditFlags)28674;
 const ColorEditFlags COLOR_EDIT_FLAGS_DISPLAY_MASK_ = (ColorEditFlags)7340032;
 const ColorEditFlags COLOR_EDIT_FLAGS_DATA_TYPE_MASK_ = (ColorEditFlags)25165824;
 const ColorEditFlags COLOR_EDIT_FLAGS_PICKER_MASK_ = (ColorEditFlags)100663296;
-const ColorEditFlags COLOR_EDIT_FLAGS_INPUT_MASK_ = (ColorEditFlags)402653184;
+const ColorEditFlags COLOR_EDIT_FLAGS_INPUT_MASK_ = (ColorEditFlags)805306368;
 const ColorEditFlags COLOR_EDIT_FLAGS_ALPHA_PREVIEW = (ColorEditFlags)0;
 
 bitstruct ConfigFlags : int {
@@ -415,7 +412,7 @@ bitstruct BackendFlags : int {
 
 bitstruct DockNodeFlags : int {
     bool keep_alive_only : 0;
-    bool no_docking_in_central_node : 2;
+    bool no_docking_over_central_node : 2;
     bool passthru_central_node : 3;
     bool no_docking_split : 4;
     bool no_resize : 5;
@@ -448,19 +445,42 @@ bitstruct FontFlags : int {
 }
 
 bitstruct DrawFlags : int {
-    bool round_corners_top_left : 4;
-    bool round_corners_top_right : 5;
-    bool round_corners_bottom_left : 6;
-    bool round_corners_bottom_right : 7;
-    bool round_corners_none : 8;
+    bool round_top_left : 4;
+    bool round_top_right : 5;
+    bool round_bottom_left : 6;
+    bool round_bottom_right : 7;
+    bool round_none : 8;
     bool closed : 9;
+    bool join_miter : 10;
+    bool cap_square : 11;
+    bool aa_fill : 12;
+    bool aa_lines : 13;
+    bool aa_line_ends : 14;
+    bool stroke_inside : 17;
+    bool stroke_center : 18;
+    bool stroke_outside : 19;
+    bool text_no_pixel_snap : 20;
+    bool use_tex_for_round_corners : 21;
+    bool use_vtx_offset : 22;
+    bool allow_tex_for_round_corners_ : 23;
 }
+const DrawFlags DRAW_FLAGS_ROUND_ALL = (DrawFlags)240;
+const DrawFlags DRAW_FLAGS_ROUND_TOP = (DrawFlags)48;
+const DrawFlags DRAW_FLAGS_ROUND_BOTTOM = (DrawFlags)192;
+const DrawFlags DRAW_FLAGS_ROUND_LEFT = (DrawFlags)80;
+const DrawFlags DRAW_FLAGS_ROUND_RIGHT = (DrawFlags)160;
+const DrawFlags DRAW_FLAGS_STROKE_CENTER_BIASED = (DrawFlags)393216;
+const DrawFlags DRAW_FLAGS_STROKE_LEGACY = (DrawFlags)917504;
+const DrawFlags DRAW_FLAGS_ROUND_MASK_ = (DrawFlags)496;
+const DrawFlags DRAW_FLAGS_ALLOW_IN_PUSH_SCOPE_ = (DrawFlags)8286704;
+const DrawFlags DRAW_FLAGS_ALLOW_IN_FRAME_SCOPE_ = (DrawFlags)16675312;
+const DrawFlags DRAW_FLAGS_STROKE_MASK_ = (DrawFlags)917504;
+const DrawFlags DRAW_FLAGS_INVALID_MASK_ = (DrawFlags)-2147483633;
+const DrawFlags DRAW_FLAGS_ROUND_CORNERS_ALL = (DrawFlags)240;
 const DrawFlags DRAW_FLAGS_ROUND_CORNERS_TOP = (DrawFlags)48;
 const DrawFlags DRAW_FLAGS_ROUND_CORNERS_BOTTOM = (DrawFlags)192;
 const DrawFlags DRAW_FLAGS_ROUND_CORNERS_LEFT = (DrawFlags)80;
 const DrawFlags DRAW_FLAGS_ROUND_CORNERS_RIGHT = (DrawFlags)160;
-const DrawFlags DRAW_FLAGS_ROUND_CORNERS_ALL = (DrawFlags)240;
-const DrawFlags DRAW_FLAGS_ROUND_CORNERS_DEFAULT_ = (DrawFlags)240;
 const DrawFlags DRAW_FLAGS_ROUND_CORNERS_MASK_ = (DrawFlags)496;
 
 bitstruct ListClipperFlags : int {
@@ -531,9 +551,6 @@ const int COL_NAV_CURSOR = 59;
 const int COL_NAV_WINDOWING_HIGHLIGHT = 60;
 const int COL_NAV_WINDOWING_DIM_BG = 61;
 const int COL_MODAL_WINDOW_DIM_BG = 62;
-const int COL_TAB_ACTIVE = 37;
-const int COL_TAB_UNFOCUSED = 39;
-const int COL_TAB_UNFOCUSED_ACTIVE = 40;
 const int COL_NAV_HIGHLIGHT = 59;
 
 // from ImGuiStyleVar_
@@ -572,14 +589,16 @@ const int STYLE_VAR_TABLE_ANGLED_HEADERS_ANGLE = 31;
 const int STYLE_VAR_TABLE_ANGLED_HEADERS_TEXT_ALIGN = 32;
 const int STYLE_VAR_TREE_LINES_SIZE = 33;
 const int STYLE_VAR_TREE_LINES_ROUNDING = 34;
-const int STYLE_VAR_DRAG_DROP_TARGET_ROUNDING = 35;
-const int STYLE_VAR_BUTTON_TEXT_ALIGN = 36;
-const int STYLE_VAR_SELECTABLE_TEXT_ALIGN = 37;
-const int STYLE_VAR_SEPARATOR_SIZE = 38;
-const int STYLE_VAR_SEPARATOR_TEXT_BORDER_SIZE = 39;
-const int STYLE_VAR_SEPARATOR_TEXT_ALIGN = 40;
-const int STYLE_VAR_SEPARATOR_TEXT_PADDING = 41;
-const int STYLE_VAR_DOCKING_SEPARATOR_SIZE = 42;
+const int STYLE_VAR_MENU_ITEM_ROUNDING = 35;
+const int STYLE_VAR_SELECTABLE_ROUNDING = 36;
+const int STYLE_VAR_DRAG_DROP_TARGET_ROUNDING = 37;
+const int STYLE_VAR_BUTTON_TEXT_ALIGN = 38;
+const int STYLE_VAR_SELECTABLE_TEXT_ALIGN = 39;
+const int STYLE_VAR_SEPARATOR_SIZE = 40;
+const int STYLE_VAR_SEPARATOR_TEXT_BORDER_SIZE = 41;
+const int STYLE_VAR_SEPARATOR_TEXT_ALIGN = 42;
+const int STYLE_VAR_SEPARATOR_TEXT_PADDING = 43;
+const int STYLE_VAR_DOCKING_SEPARATOR_SIZE = 44;
 
 // from ImGuiMouseCursor_
 const int MOUSE_CURSOR_NONE = -1;
@@ -618,7 +637,11 @@ bitstruct ItemFlags : int {
     bool auto_close_popups : 4;
     bool allow_duplicate_id : 5;
     bool disabled : 6;
+    bool live_edit_on_input_text : 7;
+    bool live_edit_on_input_scalar : 8;
+    bool mixed_value : 9;
 }
+const ItemFlags ITEM_FLAGS_LIVE_EDIT_ON_INPUT = (ItemFlags)384;
 
 bitstruct InputFlags : int {
     bool repeat : 0;
@@ -666,6 +689,7 @@ bitstruct MultiSelectFlags : int {
     bool select_on_click_release : 15;
     bool nav_wrap_x : 16;
     bool no_select_on_right_click : 17;
+    bool checkbox_mode_ : 20;
 }
 const MultiSelectFlags MULTI_SELECT_FLAGS_SELECT_ON_MASK_ = (MultiSelectFlags)57344;
 
@@ -966,7 +990,13 @@ const int KEY_IM_GUI_MOD_SHIFT = 8192;
 const int KEY_IM_GUI_MOD_ALT = 16384;
 const int KEY_IM_GUI_MOD_SUPER = 32768;
 const int KEY_IM_GUI_MOD_MASK_ = 61440;
-const int KEY_IM_GUI_MOD_SHORTCUT = 4096;
+
+bitstruct FontAtlasFlags : int {
+    bool no_power_of_two_height : 0;
+    bool no_mouse_cursors : 1;
+    bool no_baked_lines : 2;
+    bool no_baked_round_corners : 3;
+}
 
 // functions
 extern fn Context create_context(FontAtlas shared_font_atlas) @cname("ImGui_CreateContext");
@@ -1072,7 +1102,7 @@ extern fn void table_next_row_ex(TableRowFlags row_flags, float min_row_height) 
 extern fn bool table_next_column() @cname("ImGui_TableNextColumn");
 extern fn bool table_set_column_index(int column_n) @cname("ImGui_TableSetColumnIndex");
 extern fn void table_setup_column(ZString label, TableColumnFlags flags) @cname("ImGui_TableSetupColumn");
-extern fn void table_setup_column_ex(ZString label, TableColumnFlags flags, float init_width_or_weight, Id user_id) @cname("ImGui_TableSetupColumnEx");
+extern fn void table_setup_column_ex(ZString label, TableColumnFlags flags, float init_width_or_weight, Id user_data) @cname("ImGui_TableSetupColumnEx");
 extern fn void table_setup_scroll_freeze(int cols, int rows) @cname("ImGui_TableSetupScrollFreeze");
 extern fn void table_header(ZString label) @cname("ImGui_TableHeader");
 extern fn void table_headers_row() @cname("ImGui_TableHeadersRow");
@@ -1113,7 +1143,7 @@ extern fn bool is_mouse_down(MouseButton button) @cname("ImGui_IsMouseDown");
 extern fn bool is_mouse_clicked(MouseButton button) @cname("ImGui_IsMouseClicked");
 extern fn bool is_mouse_clicked_ex(MouseButton button, bool repeat) @cname("ImGui_IsMouseClickedEx");
 extern fn bool is_mouse_released(MouseButton button) @cname("ImGui_IsMouseReleased");
-extern fn bool is_mouse_released_with_delay(MouseButton button, float delay) @cname("ImGui_IsMouseReleasedWithDelay");
+extern fn bool is_mouse_released_with_delay(MouseButton button) @cname("ImGui_IsMouseReleasedWithDelay");
 extern fn bool is_mouse_double_clicked(MouseButton button) @cname("ImGui_IsMouseDoubleClicked");
 extern fn int get_mouse_clicked_count(MouseButton button) @cname("ImGui_GetMouseClickedCount");
 extern fn bool is_mouse_hovering_rect(Vec2 r_min, Vec2 r_max) @cname("ImGui_IsMouseHoveringRect");
@@ -1142,9 +1172,9 @@ extern fn void set_next_frame_want_capture_mouse(bool want_capture_mouse) @cname
 extern fn bool begin_popup(ZString str_id, WindowFlags flags) @cname("ImGui_BeginPopup");
 extern fn bool begin_popup_modal(ZString name, bool* p_open, WindowFlags flags) @cname("ImGui_BeginPopupModal");
 extern fn void end_popup() @cname("ImGui_EndPopup");
-extern fn void open_popup(ZString str_id, PopupFlags popup_flags) @cname("ImGui_OpenPopup");
-extern fn void open_popup_id(Id id, PopupFlags popup_flags) @cname("ImGui_OpenPopupID");
-extern fn void open_popup_on_item_click(ZString str_id, PopupFlags popup_flags) @cname("ImGui_OpenPopupOnItemClick");
+extern fn bool open_popup(ZString str_id, PopupFlags popup_flags) @cname("ImGui_OpenPopup");
+extern fn bool open_popup_id(Id id, PopupFlags popup_flags) @cname("ImGui_OpenPopupID");
+extern fn bool open_popup_on_item_click(ZString str_id, PopupFlags popup_flags) @cname("ImGui_OpenPopupOnItemClick");
 extern fn void close_current_popup() @cname("ImGui_CloseCurrentPopup");
 extern fn bool begin_popup_context_item() @cname("ImGui_BeginPopupContextItem");
 extern fn bool begin_popup_context_item_ex(ZString str_id, PopupFlags popup_flags) @cname("ImGui_BeginPopupContextItemEx");
@@ -1394,7 +1424,7 @@ extern fn void set_color_edit_options(ColorEditFlags flags) @cname("ImGui_SetCol
 extern fn bool tree_node_str(ZString str_id, ZString fmt, ...) @cname("ImGui_TreeNodeStr");
 extern fn bool tree_node_ptr(void* ptr_id, ZString fmt, ...) @cname("ImGui_TreeNodePtr");
 extern fn bool collapsing_header_bool_ptr(ZString label, bool* p_visible, TreeNodeFlags flags) @cname("ImGui_CollapsingHeaderBoolPtr");
-extern fn bool tree_node_get_open(Id storage_id) @cname("ImGui_TreeNodeGetOpen");
+extern fn bool tree_node_get_open(Id storage_id, TreeNodeFlags flags) @cname("ImGui_TreeNodeGetOpen");
 extern fn bool selectable_ex(ZString label, bool selected, SelectableFlags flags, Vec2 size) @cname("ImGui_SelectableEx");
 extern fn bool selectable_bool_ptr(ZString label, bool* p_selected, SelectableFlags flags) @cname("ImGui_SelectableBoolPtr");
 extern fn bool selectable_bool_ptr_ex(ZString label, bool* p_selected, SelectableFlags flags, Vec2 size) @cname("ImGui_SelectableBoolPtrEx");
@@ -1456,11 +1486,13 @@ extern fn Viewport* find_viewport_by_platform_handle(void* platform_handle) @cna
 extern fn void vector_construct(void* vector) @cname("ImVector_Construct");
 extern fn void vector_destruct(void* vector) @cname("ImVector_Destruct");
 extern fn void image_im_vec4(TextureRef tex_ref, Vec2 image_size, Vec2 uv0, Vec2 uv1, Vec4 tint_col, Vec4 border_col) @cname("ImGui_ImageImVec4");
-extern fn void push_button_repeat(bool repeat) @cname("ImGui_PushButtonRepeat");
-extern fn void pop_button_repeat() @cname("ImGui_PopButtonRepeat");
-extern fn void push_tab_stop(bool tab_stop) @cname("ImGui_PushTabStop");
-extern fn void pop_tab_stop() @cname("ImGui_PopTabStop");
 extern fn Vec2 get_content_region_max() @cname("ImGui_GetContentRegionMax");
+extern fn ZString get_bindings_version() @cname("DearBindings_GetVersion");
+extern fn int get_bindings_version_number() @cname("DearBindings_GetVersionNumber");
+extern fn int get_item_clicked_count_with_single_click_delay() @cname("ImGui_GetItemClickedCountWithSingleClickDelay");
+extern fn int get_item_clicked_count_with_single_click_delay_ex(MouseButton mouse_button, float delay) @cname("ImGui_GetItemClickedCountWithSingleClickDelayEx");
+extern fn bool is_item_disabled() @cname("ImGui_IsItemDisabled");
+extern fn bool is_mouse_released_with_delay_ex(MouseButton button, float delay) @cname("ImGui_IsMouseReleasedWithDelayEx");
 
 // --- hand-written shims ---
 // ---- ImVec2/ImVec4 → C3 short-vector aliases ----
@@ -1575,7 +1607,7 @@ extern fn void pop_clip_rect(DrawList self_) @cname("ImDrawList_PopClipRect");
 extern fn Vec2 get_clip_rect_min(DrawList self_) @cname("ImDrawList_GetClipRectMin");
 extern fn Vec2 get_clip_rect_max(DrawList self_) @cname("ImDrawList_GetClipRectMax");
 extern fn void add_line(DrawList self_, Vec2 p1, Vec2 p2, uint col) @cname("ImDrawList_AddLine");
-extern fn void add_line_ex(DrawList self_, Vec2 p1, Vec2 p2, uint col, float thickness) @cname("ImDrawList_AddLineEx");
+extern fn void add_line_ex(DrawList self_, Vec2 p1, Vec2 p2, uint col, float thickness, DrawFlags flags) @cname("ImDrawList_AddLineEx");
 extern fn void add_rect(DrawList self_, Vec2 p_min, Vec2 p_max, uint col) @cname("ImDrawList_AddRect");
 extern fn void add_rect_ex(DrawList self_, Vec2 p_min, Vec2 p_max, uint col, float rounding, float thickness, DrawFlags flags) @cname("ImDrawList_AddRectEx");
 extern fn void add_rect_filled(DrawList self_, Vec2 p_min, Vec2 p_max, uint col) @cname("ImDrawList_AddRectFilled");
@@ -1586,16 +1618,16 @@ extern fn void add_quad_filled(DrawList self_, Vec2 p1, Vec2 p2, Vec2 p3, Vec2 p
 extern fn void add_triangle(DrawList self_, Vec2 p1, Vec2 p2, Vec2 p3, uint col) @cname("ImDrawList_AddTriangle");
 extern fn void add_triangle_filled(DrawList self_, Vec2 p1, Vec2 p2, Vec2 p3, uint col) @cname("ImDrawList_AddTriangleFilled");
 extern fn void add_circle(DrawList self_, Vec2 center, float radius, uint col) @cname("ImDrawList_AddCircle");
-extern fn void add_circle_ex(DrawList self_, Vec2 center, float radius, uint col, int num_segments, float thickness) @cname("ImDrawList_AddCircleEx");
+extern fn void add_circle_ex(DrawList self_, Vec2 center, float radius, uint col, int num_segments, float thickness, DrawFlags flags) @cname("ImDrawList_AddCircleEx");
 extern fn void add_circle_filled(DrawList self_, Vec2 center, float radius, uint col, int num_segments) @cname("ImDrawList_AddCircleFilled");
 extern fn void add_ngon(DrawList self_, Vec2 center, float radius, uint col, int num_segments) @cname("ImDrawList_AddNgon");
 extern fn void add_ngon_filled(DrawList self_, Vec2 center, float radius, uint col, int num_segments) @cname("ImDrawList_AddNgonFilled");
 extern fn void add_text(DrawList self_, Vec2 pos, uint col, ZString text_begin) @cname("ImDrawList_AddText");
 extern fn void add_text_ex(DrawList self_, Vec2 pos, uint col, ZString text_begin, ZString text_end) @cname("ImDrawList_AddTextEx");
-extern fn void add_bezier_cubic(DrawList self_, Vec2 p1, Vec2 p2, Vec2 p3, Vec2 p4, uint col, float thickness, int num_segments) @cname("ImDrawList_AddBezierCubic");
-extern fn void add_bezier_quadratic(DrawList self_, Vec2 p1, Vec2 p2, Vec2 p3, uint col, float thickness, int num_segments) @cname("ImDrawList_AddBezierQuadratic");
+extern fn void add_bezier_cubic(DrawList self_, Vec2 p1, Vec2 p2, Vec2 p3, Vec2 p4, uint col, float thickness, int num_segments, DrawFlags flags) @cname("ImDrawList_AddBezierCubic");
+extern fn void add_bezier_quadratic(DrawList self_, Vec2 p1, Vec2 p2, Vec2 p3, uint col, float thickness, int num_segments, DrawFlags flags) @cname("ImDrawList_AddBezierQuadratic");
 extern fn void add_polyline(DrawList self_, Vec2* points, int num_points, uint col, float thickness, DrawFlags flags) @cname("ImDrawList_AddPolyline");
-extern fn void add_convex_poly_filled(DrawList self_, Vec2* points, int num_points, uint col) @cname("ImDrawList_AddConvexPolyFilled");
+extern fn void add_convex_poly_filled(DrawList self_, Vec2* points, int num_points, uint col, DrawFlags flags) @cname("ImDrawList_AddConvexPolyFilled");
 extern fn void add_image(DrawList self_, TextureRef tex_ref, Vec2 p_min, Vec2 p_max) @cname("ImDrawList_AddImage");
 extern fn void add_image_ex(DrawList self_, TextureRef tex_ref, Vec2 p_min, Vec2 p_max, Vec2 uv_min, Vec2 uv_max, uint col) @cname("ImDrawList_AddImageEx");
 extern fn void add_image_quad(DrawList self_, TextureRef tex_ref, Vec2 p1, Vec2 p2, Vec2 p3, Vec2 p4) @cname("ImDrawList_AddImageQuad");
@@ -1604,7 +1636,7 @@ extern fn void add_image_rounded(DrawList self_, TextureRef tex_ref, Vec2 p_min,
 extern fn void path_clear(DrawList self_) @cname("ImDrawList_PathClear");
 extern fn void path_line_to(DrawList self_, Vec2 pos) @cname("ImDrawList_PathLineTo");
 extern fn void path_line_to_merge_duplicate(DrawList self_, Vec2 pos) @cname("ImDrawList_PathLineToMergeDuplicate");
-extern fn void path_fill_convex(DrawList self_, uint col) @cname("ImDrawList_PathFillConvex");
+extern fn void path_fill_convex(DrawList self_, uint col, DrawFlags flags) @cname("ImDrawList_PathFillConvex");
 extern fn void path_fill_concave(DrawList self_, uint col) @cname("ImDrawList_PathFillConcave");
 extern fn void path_stroke(DrawList self_, uint col, float thickness, DrawFlags flags) @cname("ImDrawList_PathStroke");
 extern fn void path_arc_to(DrawList self_, Vec2 center, float radius, float a_min, float a_max, int num_segments) @cname("ImDrawList_PathArcTo");
@@ -1617,14 +1649,14 @@ extern fn void path_rect(DrawList self_, Vec2 rect_min, Vec2 rect_max, float rou
 extern fn void push_texture(DrawList self_, TextureRef tex_ref) @cname("ImDrawList_PushTexture");
 extern fn void pop_texture(DrawList self_) @cname("ImDrawList_PopTexture");
 extern fn void add_line_h(DrawList self_, float min_x, float max_x, float y, uint col) @cname("ImDrawList_AddLineH");
-extern fn void add_line_h_ex(DrawList self_, float min_x, float max_x, float y, uint col, float thickness) @cname("ImDrawList_AddLineHEx");
+extern fn void add_line_h_ex(DrawList self_, float min_x, float max_x, float y, uint col, float thickness, DrawFlags flags) @cname("ImDrawList_AddLineHEx");
 extern fn void add_line_v(DrawList self_, float x, float min_y, float max_y, uint col) @cname("ImDrawList_AddLineV");
-extern fn void add_line_v_ex(DrawList self_, float x, float min_y, float max_y, uint col, float thickness) @cname("ImDrawList_AddLineVEx");
-extern fn void add_quad_ex(DrawList self_, Vec2 p1, Vec2 p2, Vec2 p3, Vec2 p4, uint col, float thickness) @cname("ImDrawList_AddQuadEx");
-extern fn void add_triangle_ex(DrawList self_, Vec2 p1, Vec2 p2, Vec2 p3, uint col, float thickness) @cname("ImDrawList_AddTriangleEx");
-extern fn void add_ngon_ex(DrawList self_, Vec2 center, float radius, uint col, int num_segments, float thickness) @cname("ImDrawList_AddNgonEx");
+extern fn void add_line_v_ex(DrawList self_, float x, float min_y, float max_y, uint col, float thickness, DrawFlags flags) @cname("ImDrawList_AddLineVEx");
+extern fn void add_quad_ex(DrawList self_, Vec2 p1, Vec2 p2, Vec2 p3, Vec2 p4, uint col, float thickness, DrawFlags flags) @cname("ImDrawList_AddQuadEx");
+extern fn void add_triangle_ex(DrawList self_, Vec2 p1, Vec2 p2, Vec2 p3, uint col, float thickness, DrawFlags flags) @cname("ImDrawList_AddTriangleEx");
+extern fn void add_ngon_ex(DrawList self_, Vec2 center, float radius, uint col, int num_segments, float thickness, DrawFlags flags) @cname("ImDrawList_AddNgonEx");
 extern fn void add_ellipse(DrawList self_, Vec2 center, Vec2 radius, uint col) @cname("ImDrawList_AddEllipse");
-extern fn void add_ellipse_ex(DrawList self_, Vec2 center, Vec2 radius, uint col, float rot, int num_segments, float thickness) @cname("ImDrawList_AddEllipseEx");
+extern fn void add_ellipse_ex(DrawList self_, Vec2 center, Vec2 radius, uint col, float rot, int num_segments, float thickness, DrawFlags flags) @cname("ImDrawList_AddEllipseEx");
 extern fn void add_ellipse_filled(DrawList self_, Vec2 center, Vec2 radius, uint col) @cname("ImDrawList_AddEllipseFilled");
 extern fn void add_ellipse_filled_ex(DrawList self_, Vec2 center, Vec2 radius, uint col, float rot, int num_segments) @cname("ImDrawList_AddEllipseFilledEx");
 extern fn void add_text_im_font_ptr(DrawList self_, Font font, float font_size, Vec2 pos, uint col, ZString text_begin) @cname("ImDrawList_AddTextImFontPtr");
@@ -1662,6 +1694,16 @@ extern fn void set_texture(DrawList self_, TextureRef tex_ref) @cname("ImDrawLis
 extern fn int calc_circle_auto_segment_count(DrawList self_, float radius) @cname("ImDrawList__CalcCircleAutoSegmentCount");
 extern fn void path_arc_to_fast_ex(DrawList self_, Vec2 center, float radius, int a_min_sample, int a_max_sample, int a_step) @cname("ImDrawList__PathArcToFastEx");
 extern fn void path_arc_to_n(DrawList self_, Vec2 center, float radius, float a_min, float a_max, int num_segments) @cname("ImDrawList__PathArcToN");
+extern fn void pop_draw_flag(DrawList self_) @cname("ImDrawList_PopDrawFlag");
+extern fn void push_draw_flag(DrawList self_, DrawFlags flags, bool enabled) @cname("ImDrawList_PushDrawFlag");
+extern fn void add_line_internal(DrawList self_, Vec2 p1, Vec2 p2, uint col, float thickness, DrawFlags flags) @cname("ImDrawList__AddLine");
+extern fn void add_polyline_internal(DrawList self_, Vec2* points, int num_points, uint col, float thickness, DrawFlags flags, float max_inner_offset) @cname("ImDrawList__AddPolyline");
+extern fn void add_rect_baked(DrawList self_, Vec2 p_min, Vec2 p_max, uint col, float r, float t, Vec4 tex_uvs, DrawFlags flags) @cname("ImDrawList__AddRectBaked");
+extern fn void add_rect_filled_baked(DrawList self_, Vec2 p_min, Vec2 p_max, uint col, float r, Vec4 tex_uvs, DrawFlags flags) @cname("ImDrawList__AddRectFilledBaked");
+extern fn void add_rect_tiny_rounding(DrawList self_, Vec2 p_min, Vec2 p_max, uint col, float rounding, float thickness, DrawFlags flags) @cname("ImDrawList__AddRectTinyRounding");
+extern fn float calculate_center_biased_offset(DrawList self_, float thickness) @cname("ImDrawList__CalculateCenterBiasedOffset");
+extern fn void select_line_texture(DrawList self_, float screen_thickness, Vec2* out_uv0, Vec2* out_uv1, float* out_fringe, DrawFlags flags) @cname("ImDrawList__SelectLineTexture");
+extern fn void set_pixel_density(DrawList self_, float pixel_density) @cname("ImDrawList__SetPixelDensity");
 
 // ──── imgui::draw_list_splitter ────  (ImDrawListSplitter_* methods)
 module imgui::draw_list_splitter;
@@ -1675,7 +1717,7 @@ extern fn void set_current_channel(DrawListSplitter self_, DrawList draw_list, i
 // ──── imgui::font ────  (ImFont_* methods)
 module imgui::font;
 
-extern fn bool is_glyph_in_font(Font self_, uint c) @cname("ImFont_IsGlyphInFont");
+extern fn bool is_glyph_in_font(Font self_, ushort c) @cname("ImFont_IsGlyphInFont");
 extern fn bool is_loaded(Font self_) @cname("ImFont_IsLoaded");
 extern fn ZString get_debug_name(Font self_) @cname("ImFont_GetDebugName");
 extern fn FontBaked get_font_baked(Font self_, float font_size) @cname("ImFont_GetFontBaked");
@@ -1683,28 +1725,29 @@ extern fn FontBaked get_font_baked_ex(Font self_, float font_size, float density
 extern fn Vec2 calc_text_size_a(Font self_, float size, float max_width, float wrap_width, ZString text_begin) @cname("ImFont_CalcTextSizeA");
 extern fn Vec2 calc_text_size_a_ex(Font self_, float size, float max_width, float wrap_width, ZString text_begin, ZString text_end, ZString* out_remaining) @cname("ImFont_CalcTextSizeAEx");
 extern fn ZString calc_word_wrap_position(Font self_, float size, ZString text, ZString text_end, float wrap_width) @cname("ImFont_CalcWordWrapPosition");
-extern fn void render_char(Font self_, DrawList draw_list, float size, Vec2 pos, uint col, uint c) @cname("ImFont_RenderChar");
-extern fn void render_char_ex(Font self_, DrawList draw_list, float size, Vec2 pos, uint col, uint c, Vec4* cpu_fine_clip) @cname("ImFont_RenderCharEx");
+extern fn void render_char(Font self_, DrawList draw_list, float size, Vec2 pos, uint col, ushort c) @cname("ImFont_RenderChar");
+extern fn void render_char_ex(Font self_, DrawList draw_list, float size, Vec2 pos, uint col, ushort c, Vec4* cpu_fine_clip) @cname("ImFont_RenderCharEx");
 extern fn void render_text(Font self_, DrawList draw_list, float size, Vec2 pos, uint col, Vec4 clip_rect, ZString text_begin, ZString text_end, float wrap_width, DrawTextFlags flags) @cname("ImFont_RenderText");
 extern fn ZString calc_word_wrap_position_a(Font self_, float scale, ZString text, ZString text_end, float wrap_width) @cname("ImFont_CalcWordWrapPositionA");
 extern fn void clear_output_data(Font self_) @cname("ImFont_ClearOutputData");
-extern fn void add_remap_char(Font self_, uint from_codepoint, uint to_codepoint) @cname("ImFont_AddRemapChar");
 extern fn bool is_glyph_range_unused(Font self_, uint c_begin, uint c_last) @cname("ImFont_IsGlyphRangeUnused");
+extern fn void add_remap_codepoint(Font self_, ushort from_codepoint, ushort to_codepoint) @cname("ImFont_AddRemapCodepoint");
+extern fn void add_remap_codepoint_to_glyph_index(Font self_, ushort from_codepoint, int font_src_idx, int glyph_idx) @cname("ImFont_AddRemapCodepointToGlyphIndex");
 
 // ──── imgui::font_atlas ────  (ImFontAtlas_* methods)
 module imgui::font_atlas;
 
 extern fn Font add_font_default(FontAtlas self_, FontConfig font_cfg) @cname("ImFontAtlas_AddFontDefault");
-extern fn Font add_font_from_file_ttf(FontAtlas self_, ZString filename, float size_pixels, FontConfig font_cfg, uint* glyph_ranges) @cname("ImFontAtlas_AddFontFromFileTTF");
-extern fn Font add_font_from_memory_ttf(FontAtlas self_, void* font_data, int font_data_size, float size_pixels, FontConfig font_cfg, uint* glyph_ranges) @cname("ImFontAtlas_AddFontFromMemoryTTF");
+extern fn Font add_font_from_file_ttf(FontAtlas self_, ZString filename, float size_pixels, FontConfig font_cfg, ushort* glyph_ranges) @cname("ImFontAtlas_AddFontFromFileTTF");
+extern fn Font add_font_from_memory_ttf(FontAtlas self_, void* font_data, int font_data_size, float size_pixels, FontConfig font_cfg, ushort* glyph_ranges) @cname("ImFontAtlas_AddFontFromMemoryTTF");
 extern fn void clear(FontAtlas self_) @cname("ImFontAtlas_Clear");
 extern fn void clear_fonts(FontAtlas self_) @cname("ImFontAtlas_ClearFonts");
-extern fn uint* get_glyph_ranges_default(FontAtlas self_) @cname("ImFontAtlas_GetGlyphRangesDefault");
+extern fn ushort* get_glyph_ranges_default(FontAtlas self_) @cname("ImFontAtlas_GetGlyphRangesDefault");
 extern fn Font add_font(FontAtlas self_, FontConfig font_cfg) @cname("ImFontAtlas_AddFont");
 extern fn Font add_font_default_vector(FontAtlas self_, FontConfig font_cfg) @cname("ImFontAtlas_AddFontDefaultVector");
 extern fn Font add_font_default_bitmap(FontAtlas self_, FontConfig font_cfg) @cname("ImFontAtlas_AddFontDefaultBitmap");
-extern fn Font add_font_from_memory_compressed_ttf(FontAtlas self_, void* compressed_font_data, int compressed_font_data_size, float size_pixels, FontConfig font_cfg, uint* glyph_ranges) @cname("ImFontAtlas_AddFontFromMemoryCompressedTTF");
-extern fn Font add_font_from_memory_compressed_base85_ttf(FontAtlas self_, ZString compressed_font_data_base85, float size_pixels, FontConfig font_cfg, uint* glyph_ranges) @cname("ImFontAtlas_AddFontFromMemoryCompressedBase85TTF");
+extern fn Font add_font_from_memory_compressed_ttf(FontAtlas self_, void* compressed_font_data, int compressed_font_data_size, float size_pixels, FontConfig font_cfg, ushort* glyph_ranges) @cname("ImFontAtlas_AddFontFromMemoryCompressedTTF");
+extern fn Font add_font_from_memory_compressed_base85_ttf(FontAtlas self_, ZString compressed_font_data_base85, float size_pixels, FontConfig font_cfg, ushort* glyph_ranges) @cname("ImFontAtlas_AddFontFromMemoryCompressedBase85TTF");
 extern fn void remove_font(FontAtlas self_, Font font) @cname("ImFontAtlas_RemoveFont");
 extern fn void compact_cache(FontAtlas self_) @cname("ImFontAtlas_CompactCache");
 extern fn void set_font_loader(FontAtlas self_, FontLoader font_loader) @cname("ImFontAtlas_SetFontLoader");
@@ -1716,31 +1759,31 @@ extern fn void get_tex_data_as_rgba32(FontAtlas self_, char** out_pixels, int* o
 extern fn void set_tex_id(FontAtlas self_, TextureID id) @cname("ImFontAtlas_SetTexID");
 extern fn void set_tex_id_im_texture_ref(FontAtlas self_, TextureRef id) @cname("ImFontAtlas_SetTexIDImTextureRef");
 extern fn bool is_built(FontAtlas self_) @cname("ImFontAtlas_IsBuilt");
-extern fn uint* get_glyph_ranges_greek(FontAtlas self_) @cname("ImFontAtlas_GetGlyphRangesGreek");
-extern fn uint* get_glyph_ranges_korean(FontAtlas self_) @cname("ImFontAtlas_GetGlyphRangesKorean");
-extern fn uint* get_glyph_ranges_japanese(FontAtlas self_) @cname("ImFontAtlas_GetGlyphRangesJapanese");
-extern fn uint* get_glyph_ranges_chinese_full(FontAtlas self_) @cname("ImFontAtlas_GetGlyphRangesChineseFull");
-extern fn uint* get_glyph_ranges_chinese_simplified_common(FontAtlas self_) @cname("ImFontAtlas_GetGlyphRangesChineseSimplifiedCommon");
-extern fn uint* get_glyph_ranges_cyrillic(FontAtlas self_) @cname("ImFontAtlas_GetGlyphRangesCyrillic");
-extern fn uint* get_glyph_ranges_thai(FontAtlas self_) @cname("ImFontAtlas_GetGlyphRangesThai");
-extern fn uint* get_glyph_ranges_vietnamese(FontAtlas self_) @cname("ImFontAtlas_GetGlyphRangesVietnamese");
+extern fn ushort* get_glyph_ranges_greek(FontAtlas self_) @cname("ImFontAtlas_GetGlyphRangesGreek");
+extern fn ushort* get_glyph_ranges_korean(FontAtlas self_) @cname("ImFontAtlas_GetGlyphRangesKorean");
+extern fn ushort* get_glyph_ranges_japanese(FontAtlas self_) @cname("ImFontAtlas_GetGlyphRangesJapanese");
+extern fn ushort* get_glyph_ranges_chinese_full(FontAtlas self_) @cname("ImFontAtlas_GetGlyphRangesChineseFull");
+extern fn ushort* get_glyph_ranges_chinese_simplified_common(FontAtlas self_) @cname("ImFontAtlas_GetGlyphRangesChineseSimplifiedCommon");
+extern fn ushort* get_glyph_ranges_cyrillic(FontAtlas self_) @cname("ImFontAtlas_GetGlyphRangesCyrillic");
+extern fn ushort* get_glyph_ranges_thai(FontAtlas self_) @cname("ImFontAtlas_GetGlyphRangesThai");
+extern fn ushort* get_glyph_ranges_vietnamese(FontAtlas self_) @cname("ImFontAtlas_GetGlyphRangesVietnamese");
 extern fn FontAtlasRectId add_custom_rect(FontAtlas self_, int width, int height, FontAtlasRect* out_r) @cname("ImFontAtlas_AddCustomRect");
 extern fn void remove_custom_rect(FontAtlas self_, FontAtlasRectId id) @cname("ImFontAtlas_RemoveCustomRect");
 extern fn bool get_custom_rect(FontAtlas self_, FontAtlasRectId id, FontAtlasRect* out_r) @cname("ImFontAtlas_GetCustomRect");
 extern fn FontAtlasRectId add_custom_rect_regular(FontAtlas self_, int w, int h) @cname("ImFontAtlas_AddCustomRectRegular");
 extern fn FontAtlasRect* get_custom_rect_by_index(FontAtlas self_, FontAtlasRectId id) @cname("ImFontAtlas_GetCustomRectByIndex");
 extern fn void calc_custom_rect_uv(FontAtlas self_, FontAtlasRect* r, Vec2* out_uv_min, Vec2* out_uv_max) @cname("ImFontAtlas_CalcCustomRectUV");
-extern fn FontAtlasRectId add_custom_rect_font_glyph(FontAtlas self_, Font font, uint codepoint, int w, int h, float advance_x, Vec2 offset) @cname("ImFontAtlas_AddCustomRectFontGlyph");
-extern fn FontAtlasRectId add_custom_rect_font_glyph_for_size(FontAtlas self_, Font font, float font_size, uint codepoint, int w, int h, float advance_x, Vec2 offset) @cname("ImFontAtlas_AddCustomRectFontGlyphForSize");
+extern fn FontAtlasRectId add_custom_rect_font_glyph(FontAtlas self_, Font font, ushort codepoint, int w, int h, float advance_x, Vec2 offset) @cname("ImFontAtlas_AddCustomRectFontGlyph");
+extern fn FontAtlasRectId add_custom_rect_font_glyph_for_size(FontAtlas self_, Font font, float font_size, ushort codepoint, int w, int h, float advance_x, Vec2 offset) @cname("ImFontAtlas_AddCustomRectFontGlyphForSize");
 
 // ──── imgui::font_baked ────  (ImFontBaked_* methods)
 module imgui::font_baked;
 
 extern fn void clear_output_data(FontBaked self_) @cname("ImFontBaked_ClearOutputData");
-extern fn FontGlyph find_glyph(FontBaked self_, uint c) @cname("ImFontBaked_FindGlyph");
-extern fn FontGlyph find_glyph_no_fallback(FontBaked self_, uint c) @cname("ImFontBaked_FindGlyphNoFallback");
-extern fn float get_char_advance(FontBaked self_, uint c) @cname("ImFontBaked_GetCharAdvance");
-extern fn bool is_glyph_loaded(FontBaked self_, uint c) @cname("ImFontBaked_IsGlyphLoaded");
+extern fn FontGlyph find_glyph(FontBaked self_, ushort c) @cname("ImFontBaked_FindGlyph");
+extern fn FontGlyph find_glyph_no_fallback(FontBaked self_, ushort c) @cname("ImFontBaked_FindGlyphNoFallback");
+extern fn float get_char_advance(FontBaked self_, ushort c) @cname("ImFontBaked_GetCharAdvance");
+extern fn bool is_glyph_loaded(FontBaked self_, ushort c) @cname("ImFontBaked_IsGlyphLoaded");
 
 // ──── imgui::font_glyph_ranges_builder ────  (ImFontGlyphRangesBuilder_* methods)
 module imgui::font_glyph_ranges_builder;
@@ -1748,9 +1791,9 @@ module imgui::font_glyph_ranges_builder;
 extern fn void clear(FontGlyphRangesBuilder self_) @cname("ImFontGlyphRangesBuilder_Clear");
 extern fn bool get_bit(FontGlyphRangesBuilder self_, usz n) @cname("ImFontGlyphRangesBuilder_GetBit");
 extern fn void set_bit(FontGlyphRangesBuilder self_, usz n) @cname("ImFontGlyphRangesBuilder_SetBit");
-extern fn void add_char(FontGlyphRangesBuilder self_, uint c) @cname("ImFontGlyphRangesBuilder_AddChar");
+extern fn void add_char(FontGlyphRangesBuilder self_, ushort c) @cname("ImFontGlyphRangesBuilder_AddChar");
 extern fn void add_text(FontGlyphRangesBuilder self_, ZString text, ZString text_end) @cname("ImFontGlyphRangesBuilder_AddText");
-extern fn void add_ranges(FontGlyphRangesBuilder self_, uint* ranges) @cname("ImFontGlyphRangesBuilder_AddRanges");
+extern fn void add_ranges(FontGlyphRangesBuilder self_, ushort* ranges) @cname("ImFontGlyphRangesBuilder_AddRanges");
 extern fn void build_ranges(FontGlyphRangesBuilder self_, Vector_ImWchar out_ranges) @cname("ImFontGlyphRangesBuilder_BuildRanges");
 
 // ──── imgui::io ────  (ImGuiIO_* methods)
@@ -1865,17 +1908,14 @@ extern fn void appendf(TextBuffer self_, ZString fmt, ...) @cname("ImGuiTextBuff
 // ──── imgui::text_filter ────  (ImGuiTextFilter_* methods)
 module imgui::text_filter;
 
-extern fn bool draw(TextFilter self_, ZString label, float width) @cname("ImGuiTextFilter_Draw");
+extern fn bool draw(TextFilter self_, ZString label) @cname("ImGuiTextFilter_Draw");
 extern fn bool pass_filter(TextFilter self_, ZString text, ZString text_end) @cname("ImGuiTextFilter_PassFilter");
 extern fn void build(TextFilter self_) @cname("ImGuiTextFilter_Build");
 extern fn void clear(TextFilter self_) @cname("ImGuiTextFilter_Clear");
 extern fn bool is_active(TextFilter self_) @cname("ImGuiTextFilter_IsActive");
-
-// ──── imgui::text_filter::text_range ────  (ImGuiTextFilter_ImGuiTextRange_* methods)
-module imgui::text_filter::text_range;
-
-extern fn bool empty(TextFilter_ImGuiTextRange self_) @cname("ImGuiTextFilter_ImGuiTextRange_empty");
-extern fn void split(TextFilter_ImGuiTextRange self_, char separator, Vector_ImGuiTextRange out) @cname("ImGuiTextFilter_ImGuiTextRange_split");
+extern fn bool draw_float(TextFilter self_, ZString label, float width) @cname("ImGuiTextFilter_DrawFloat");
+extern fn bool draw_with_hint(TextFilter self_) @cname("ImGuiTextFilter_DrawWithHint");
+extern fn bool draw_with_hint_ex(TextFilter self_, ZString label, ZString hint) @cname("ImGuiTextFilter_DrawWithHintEx");
 
 // ──── imgui::viewport ────  (ImGuiViewport_* methods)
 module imgui::viewport;

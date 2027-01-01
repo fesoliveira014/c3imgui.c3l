@@ -11,6 +11,7 @@ typedef ID3D11DeviceContext = inline void*;
 typedef RenderState = inline void*;
 
 // functions
+extern fn RenderState get_render_state() @cname("cImGui_ImplDX11_GetRenderState");
 extern fn bool create_device_objects() @cname("cImGui_ImplDX11_CreateDeviceObjects");
 extern fn bool init(ID3D11Device device, ID3D11DeviceContext device_context) @cname("cImGui_ImplDX11_Init");
 extern fn void invalidate_device_objects() @cname("cImGui_ImplDX11_InvalidateDeviceObjects");

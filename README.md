@@ -1,10 +1,10 @@
 # c3imgui.c3l
 
-Dear ImGui bindings for [C3](https://c3-lang.org). Three modules:
+Dear ImGui 1.93.1 (docking) bindings for [C3](https://c3-lang.org). Three commonly used modules include
 
 - `imgui` — core API (windows, widgets, drawing, fonts, tables, drag/drop, etc.)
-- `imgui::sdl` — SDL3 platform backend
-- `imgui::gl` — OpenGL3 render backend
+- `imgui::backend::sdl` — SDL3 platform backend
+- `imgui::backend::gl` — OpenGL3 render backend
 
 (Bindings for the other Dear ImGui backends are generated too — see `backend/`.)
 
@@ -35,7 +35,7 @@ defer imgui::destroy_context(ctx);
 `.github/workflows/release.yml` builds the archives: `scripts/bootstrap.sh` fetches Dear ImGui and
 dear_bindings (pinned), `scripts/generate.sh` writes the C API sources, and `CMakeLists.txt` builds
 `libdcimgui.a` (Linux, clang) and `dcimgui.lib` (Windows, MSVC `/MT`) with SDL3 headers from the
-upstream `release-3.4.16` tag. On a `v*` tag the workflow publishes
+upstream `release-3.4.22` tag. On a `v*` tag the workflow publishes
 `c3imgui-v<version>-linux-x64.c3l`, `c3imgui-v<version>-windows-x64.c3l` and `SHA256SUMS`.
 
 The `.c3i` bindings are generated from dear_bindings' JSON by the translator in the separate

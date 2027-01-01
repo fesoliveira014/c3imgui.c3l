@@ -9,9 +9,30 @@ typedef RendererHandle = inline void*;
 typedef GamepadHandle = inline void*;
 typedef EventRef = inline void*;
 
+// enums (flag enums → bitstructs; closed enums → const int)
+// from ImGui_ImplSDL3_GamepadMode
+alias GamepadMode = int;
+const int GAMEPAD_MODE_AUTO_FIRST = 0;
+const int GAMEPAD_MODE_AUTO_ALL = 1;
+const int GAMEPAD_MODE_MANUAL = 2;
+
+// from ImGui_ImplSDL3_MouseCaptureMode
+alias MouseCaptureMode = int;
+const int MOUSE_CAPTURE_MODE_ENABLED = 0;
+const int MOUSE_CAPTURE_MODE_ENABLED_AFTER_DRAG = 1;
+const int MOUSE_CAPTURE_MODE_DISABLED = 2;
+
 // functions
 extern fn bool init_for_open_gl(WindowHandle window, void* sdl_gl_context) @cname("cImGui_ImplSDL3_InitForOpenGL");
 extern fn bool init_for_other(WindowHandle window) @cname("cImGui_ImplSDL3_InitForOther");
 extern fn void shutdown() @cname("cImGui_ImplSDL3_Shutdown");
 extern fn void new_frame() @cname("cImGui_ImplSDL3_NewFrame");
 extern fn bool process_event(EventRef event) @cname("cImGui_ImplSDL3_ProcessEvent");
+extern fn bool init_for_d3d(WindowHandle window) @cname("cImGui_ImplSDL3_InitForD3D");
+extern fn bool init_for_metal(WindowHandle window) @cname("cImGui_ImplSDL3_InitForMetal");
+extern fn bool init_for_sdl_gpu(WindowHandle window) @cname("cImGui_ImplSDL3_InitForSDLGPU");
+extern fn bool init_for_sdl_renderer(WindowHandle window, RendererHandle renderer) @cname("cImGui_ImplSDL3_InitForSDLRenderer");
+extern fn bool init_for_vulkan(WindowHandle window) @cname("cImGui_ImplSDL3_InitForVulkan");
+extern fn void set_gamepad_mode(GamepadMode mode) @cname("cImGui_ImplSDL3_SetGamepadMode");
+extern fn void set_gamepad_mode_ex(GamepadMode mode, GamepadHandle* manual_gamepads_array, int manual_gamepads_count) @cname("cImGui_ImplSDL3_SetGamepadModeEx");
+extern fn void set_mouse_capture_mode(MouseCaptureMode mode) @cname("cImGui_ImplSDL3_SetMouseCaptureMode");

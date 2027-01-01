@@ -6,6 +6,7 @@ import vk;
 // Backend binding: imgui_impl_vulkan.h. Generated from dear_bindings.
 
 // opaque handles
+typedef RenderState = inline void*;
 typedef Frame = inline void*;
 typedef FrameSemaphores = inline void*;
 typedef Window = inline void*;
@@ -76,6 +77,7 @@ struct InitInfo {
 $assert InitInfo::size == 352;
 
 // functions
+extern fn RenderState get_render_state() @cname("cImGui_ImplVulkan_GetRenderState");
 extern fn VkDescriptorSet add_texture(VkImageView image_view, VkImageLayout image_layout) @cname("cImGui_ImplVulkan_AddTexture");
 extern fn VkDescriptorSet add_texture_vk_sampler(VkSampler sampler, VkImageView image_view, VkImageLayout image_layout) @cname("cImGui_ImplVulkan_AddTextureVkSampler");
 extern fn void create_main_pipeline(PipelineInfo* info) @cname("cImGui_ImplVulkan_CreateMainPipeline");
@@ -92,7 +94,7 @@ extern fn void update_texture(imgui::TextureData tex) @cname("cImGui_ImplVulkan_
 extern fn void create_or_resize_window(vk::Instance instance, vk::PhysicalDevice physical_device, vk::Device device, Window wd, uint queue_family, VkAllocationCallbacks allocator, int w, int h, uint min_image_count, vk::ImageUsageFlags image_usage) @cname("cImGui_ImplVulkanH_CreateOrResizeWindow");
 extern fn void destroy_window(vk::Instance instance, vk::Device device, Window wd, VkAllocationCallbacks allocator) @cname("cImGui_ImplVulkanH_DestroyWindow");
 extern fn int get_min_image_count_from_present_mode(VkPresentModeKHR present_mode) @cname("cImGui_ImplVulkanH_GetMinImageCountFromPresentMode");
-extern fn Window get_window_data_from_viewport(imgui::Viewport viewport) @cname("cImGui_ImplVulkanH_GetWindowDataFromViewport");
+extern fn Window get_window_data_from_viewport(imgui::Viewport* viewport) @cname("cImGui_ImplVulkanH_GetWindowDataFromViewport");
 extern fn vk::PhysicalDevice select_physical_device(vk::Instance instance) @cname("cImGui_ImplVulkanH_SelectPhysicalDevice");
 extern fn VkPresentModeKHR select_present_mode(vk::PhysicalDevice physical_device, VkSurfaceKHR surface, VkPresentModeKHR request_modes, int request_modes_count) @cname("cImGui_ImplVulkanH_SelectPresentMode");
 extern fn uint select_queue_family_index(vk::PhysicalDevice physical_device) @cname("cImGui_ImplVulkanH_SelectQueueFamilyIndex");

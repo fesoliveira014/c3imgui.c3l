@@ -3,6 +3,11 @@ module draw_data_smoke;
 import imgui;
 import imgui::draw_list;
 
+$assert $reflect(imgui::InputTextCallbackData.event_activated).offset == 34;
+$assert $reflect(imgui::InputTextCallbackData.buf_dirty).offset == 35;
+$assert imgui::STYLE_VAR_MENU_ITEM_ROUNDING == 35;
+$assert imgui::STYLE_VAR_SELECTABLE_ROUNDING == 36;
+
 fn void assert_vec2(imgui::Vec2 actual, float x, float y)
 {
     assert(actual[0] == x);
@@ -61,12 +66,23 @@ fn void main()
     bool fonts_ready = imgui::fonts_build(imgui::io_get_fonts());
     assert(fonts_ready);
 
+    assert(imgui::get_bindings_version_number() == 29);
     imgui::new_frame();
     imgui::DrawList background = imgui::get_background_draw_list();
     imgui::Vec2 p0 = { 10.0f, 10.0f };
     imgui::Vec2 p1 = { 100.0f, 10.0f };
     imgui::Vec2 p2 = { 10.0f, 100.0f };
     imgui::draw_list::add_triangle_filled(background, p0, p1, p2, 0xffffffff);
+    imgui::draw_list::push_draw_flag(background, { .aa_line_ends = true }, true);
+    imgui::draw_list::add_line_ex(
+        self_: background,
+        p1: p0,
+        p2: p1,
+        col: 0xffffffff,
+        thickness: 2.0f,
+        flags: { .cap_square = true },
+    );
+    imgui::draw_list::pop_draw_flag(background);
     imgui::render();
 
     imgui::DrawData data = imgui::get_draw_data();
