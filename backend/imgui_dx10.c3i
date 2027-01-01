@@ -11,6 +11,7 @@ typedef ID3D10SamplerState = inline void*;
 typedef RenderState = inline void*;
 
 // functions
+extern fn RenderState get_render_state() @cname("cImGui_ImplDX10_GetRenderState");
 extern fn bool create_device_objects() @cname("cImGui_ImplDX10_CreateDeviceObjects");
 extern fn bool init(ID3D10Device device) @cname("cImGui_ImplDX10_Init");
 extern fn void invalidate_device_objects() @cname("cImGui_ImplDX10_InvalidateDeviceObjects");

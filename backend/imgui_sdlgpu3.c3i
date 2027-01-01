@@ -17,6 +17,7 @@ typedef SDL_GPUSwapchainComposition = inline void*;
 typedef SDL_GPUTextureFormat = inline void*;
 
 // functions
+extern fn RenderState get_render_state() @cname("cImGui_ImplSDLGPU3_GetRenderState");
 extern fn void create_device_objects() @cname("cImGui_ImplSDLGPU3_CreateDeviceObjects");
 extern fn void destroy_device_objects() @cname("cImGui_ImplSDLGPU3_DestroyDeviceObjects");
 extern fn bool init(InitInfo info) @cname("cImGui_ImplSDLGPU3_Init");

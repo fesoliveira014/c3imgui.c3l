@@ -8,9 +8,9 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VENDOR="$REPO/vendor"
 
 IMGUI_URL="${IMGUI_URL:-https://github.com/ocornut/imgui.git}"
-IMGUI_REF="${IMGUI_REF:-v1.92.8-docking}"
+IMGUI_REF="${IMGUI_REF:-v1.93.1-docking}"
 DEAR_BINDINGS_URL="${DEAR_BINDINGS_URL:-https://github.com/dearimgui/dear_bindings.git}"
-DEAR_BINDINGS_REF="${DEAR_BINDINGS_REF:-c9ff64913915df41c0f4beef485b98a1c685eda5}"
+DEAR_BINDINGS_REF="${DEAR_BINDINGS_REF:-20fd3a9189a7e5e5f40940450667f2e2b5f19c56}"
 
 mkdir -p "$VENDOR"
 

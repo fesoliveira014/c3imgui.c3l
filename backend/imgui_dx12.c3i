@@ -17,9 +17,9 @@ typedef InitInfo_ImDrawData = inline void*;
 typedef RenderState = inline void*;
 
 // functions
+extern fn RenderState get_render_state() @cname("cImGui_ImplDX12_GetRenderState");
 extern fn bool create_device_objects() @cname("cImGui_ImplDX12_CreateDeviceObjects");
 extern fn bool init(InitInfo info) @cname("cImGui_ImplDX12_Init");
-extern fn bool init_id3_d12_device_ptr(ID3D12Device device, int num_frames_in_flight, DxgiFormat rtv_format, ID3D12DescriptorHeap srv_descriptor_heap, D3d12CpuDescriptorHandle font_srv_cpu_desc_handle, D3d12GpuDescriptorHandle font_srv_gpu_desc_handle) @cname("cImGui_ImplDX12_InitID3D12DevicePtr");
 extern fn void invalidate_device_objects() @cname("cImGui_ImplDX12_InvalidateDeviceObjects");
 extern fn void new_frame() @cname("cImGui_ImplDX12_NewFrame");
 extern fn void render_draw_data(imgui::DrawData draw_data, ID3D12GraphicsCommandList graphics_command_list) @cname("cImGui_ImplDX12_RenderDrawData");

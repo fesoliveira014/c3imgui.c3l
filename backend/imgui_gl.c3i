@@ -4,9 +4,17 @@ import imgui;
 
 // OpenGL3 render backend for imgui.
 
+// opaque handles
+typedef RenderState = inline void*;
+
 // functions
 extern fn bool init() @cname("cImGui_ImplOpenGL3_Init");
 extern fn bool init_ex(ZString glsl_version) @cname("cImGui_ImplOpenGL3_InitEx");
 extern fn void shutdown() @cname("cImGui_ImplOpenGL3_Shutdown");
 extern fn void new_frame() @cname("cImGui_ImplOpenGL3_NewFrame");
 extern fn void render_draw_data(imgui::DrawData draw_data) @cname("cImGui_ImplOpenGL3_RenderDrawData");
+extern fn bool create_device_objects() @cname("cImGui_ImplOpenGL3_CreateDeviceObjects");
+extern fn void destroy_device_objects() @cname("cImGui_ImplOpenGL3_DestroyDeviceObjects");
+extern fn RenderState get_render_state() @cname("cImGui_ImplOpenGL3_GetRenderState");
+extern fn void set_clip_origin(uint gl_clip_origin) @cname("cImGui_ImplOpenGL3_SetClipOrigin");
+extern fn void update_texture(imgui::TextureData tex) @cname("cImGui_ImplOpenGL3_UpdateTexture");

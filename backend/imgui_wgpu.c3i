@@ -24,6 +24,7 @@ typedef WGPUSurfaceGetCurrentTextureStatus = inline void*;
 typedef WGPUTextureFormat = inline void*;
 
 // functions
+extern fn RenderState get_render_state() @cname("cImGui_ImplWGPU_GetRenderState");
 extern fn bool create_device_objects() @cname("cImGui_ImplWGPU_CreateDeviceObjects");
 extern fn WGPUSurface create_wgpu_surface_helper(CreateSurfaceInfo info) @cname("cImGui_ImplWGPU_CreateWGPUSurfaceHelper");
 extern fn void debug_print_adapter_info(WGPUAdapter adapter) @cname("cImGui_ImplWGPU_DebugPrintAdapterInfo");
